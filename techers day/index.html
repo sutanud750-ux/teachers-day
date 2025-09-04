@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>International Teachers Day – Let's Talk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05a7bd;
+      --card: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --shadow: 0 10px 30px rgba(2, 8, 23, .08);
+      --radius: 22px;
+      --orange: #FFA424;
+      --pink: #FF6B6B;
+      --green: #34C759;
+      --red: #F43F5E;
+      --yellow: #FFCC00;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    .site {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 16px;
+      position: relative;
+    }
+
+    .headline { text-align: center; color: #fff; margin-bottom: 22px; }
+    .headline h1 { 
+      font-weight: 700; 
+      margin: 0 0 6px; 
+      font-family: 'Playfair Display', serif; 
+      font-size: clamp(20px, 3vw, 28px); 
+      opacity: 0;
+      transform: translateY(-20px);
+      animation: fadeSlide 1s ease forwards;
+      animation-delay: 0.3s;
+    }
+    .headline p { 
+      margin: 0; 
+      opacity: 0; 
+      transform: translateY(-20px);
+      animation: fadeSlide 1s ease forwards;
+      animation-delay: 0.6s;
+    }
+
+    @keyframes fadeSlide {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform .3s ease, opacity .3s ease;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+
+    .left-card { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; min-height: 560px; }
+    .left-copy { padding: 36px 28px; }
+
+    .multicolor-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(28px, 4.2vw, 42px); line-height: 1.12; }
+    .multicolor-title span { display: inline-block; animation: bounceWords 2.4s ease-in-out infinite; }
+    .multicolor-title span:nth-child(1){ color: #ff7a59; animation-delay: 0s; }
+    .multicolor-title span:nth-child(2){ color: #1ac7b5; animation-delay: 0.2s; }
+    .multicolor-title span:nth-child(3){ color: #5e5ce6; animation-delay: 0.4s; }
+    .multicolor-title span:nth-child(4){ color: #f3b000; animation-delay: 0.6s; }
+
+    @keyframes bounceWords {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .left-copy p { color: var(--muted); margin: 16px 0 24px; }
+
+    .socials { display: flex; gap: 12px; margin: 18px 0 14px; }
+    .socials a { width: 34px; height: 34px; display: inline-grid; place-items: center; border-radius: 50%; background: #f3f4f6; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+
+    .cta { 
+      display: inline-flex; 
+      align-items: center; 
+      gap: 8px; 
+      padding: 12px 18px; 
+      border-radius: 999px; 
+      font-weight: 600; 
+      color: #fff; 
+      background: linear-gradient(180deg, #ff8282, #f05063); 
+      box-shadow: 0 8px 18px rgba(240, 80, 99, .35); 
+      border: none; 
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta:hover { transform: translateY(-2px); }
+    .cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255,255,255,0.3);
+      transform: skewX(-20deg);
+    }
+    .cta:hover::after {
+      animation: shine 0.8s forwards;
+    }
+    @keyframes shine {
+      100% { left: 120%; }
+    }
+
+    .left-visual { position: relative; background: #f5f6f7; display: grid; place-items: center; padding: 24px; }
+    .portrait { width: min(320px, 85%); aspect-ratio: 1/1; border-radius: 50%; display: grid; place-items: center; animation: floaty 5s ease-in-out infinite; background: conic-gradient(from 210deg, #ffbd59, #ffd48c 60%, #ffbd59 100%); }
+    .portrait img { 
+      width: 86%; 
+      height: 86%; 
+      object-fit: cover; 
+      border-radius: 50%; 
+      border: 8px solid #fff; 
+      box-shadow: 0 0 25px rgba(255, 123, 95, 0.6);
+      transition: box-shadow .4s ease;
+    }
+    .portrait img:hover {
+      box-shadow: 0 0 40px rgba(255, 123, 95, 0.9);
+    }
+    @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+
+    .right-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .small-card { padding: 22px; }
+    .small-title { font-family: 'Playfair Display', serif; font-size: clamp(18px, 2.2vw, 24px); }
+    .muted { color: var(--muted); font-size: 14px; }
+
+    .small-card img, .wide-card img {
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .small-card img:hover, .wide-card img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    }
+
+    .wide-card { grid-column: 1 / -1; padding: 22px; }
+
+    footer { text-align: center; color: #e6fbff; font-size: 13px; margin-top: 26px; }
+
+    /* MODAL STYLES */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 999; }
+    .modal.active { opacity: 1; pointer-events: auto; }
+    .modal-content { background: #fff; padding: 24px; border-radius: var(--radius); max-width: 500px; width: 90%; text-align: center; box-shadow: var(--shadow); animation: popIn .3s ease; }
+    .modal-content h2 { margin-top: 0; font-family: 'Playfair Display', serif; }
+    .modal-content p { color: var(--muted); }
+    .close-btn { margin-top: 16px; padding: 10px 16px; border-radius: 8px; border: none; background: #f05063; color: #fff; font-weight: 600; cursor: pointer; }
+    @keyframes popIn { from{transform:scale(.8);opacity:0} to{transform:scale(1);opacity:1} }
+
+    /* CONFETTI CANVAS */
+    #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+    .site, .modal { position: relative; z-index: 2; }
+
+    /* MUSIC BUTTON */
+    #musicBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #f05063;
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      z-index: 1000;
+    }
+    #musicBtn:hover {
+      background: #ff6b6b;
+    }
+
+    @media (max-width: 1060px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { .right-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <main class="site">
+    <header class="headline">
+      <h1>MADE BY SUTANU</h1>
+      <p>Heartfelt Wishes for Teachers Day, and plase turn on music </p>
+    </header>
+
+    <section class="layout">
+      <!-- LEFT CARD -->
+      <article class="card left-card">
+        <div class="left-copy">
+          <h2 class="multicolor-title"><span>HAPPY</span> <span>TEACHERS</span> <span>DAY</span> <span>SOUVIK SIR</span>wishes by Sutanu </h2>
+          <p>A teacher’s words are seeds of light,
+That guide us through both day and night.
+Dear Sir, you inspire, you always care,
+Your wisdom is a gift beyond compare.
+
+On this Teachers’ Day, I just want to say,
+Thank you, Sir, in every way. (IMPORTANT MESSAGE - ayy button taa sobar last e click korben please)</p>
+
+          <div class="socials">
+            <a href="#">📸</a><a href="#">📘</a><a href="#">🐦</a><a href="#">💬</a>
+          </div>
+          <button class="cta" id="moreInfo">IMPORTANT MESSAGE</button>
+        </div>
+        <div class="left-visual">
+          <div class="portrait"><img src="souvik image dp.jpg" alt="Teacher"></div>
+        </div>
+      </article>
+
+      <!-- RIGHT GRID -->
+      <div class="right-grid">
+        <article class="card small-card">
+          <h3 class="small-title">Happy World Teacher's Day</h3>
+          <p class="muted">A teacher’s greatest lesson isn’t found in the curriculum—it’s found in the way they make students believe they matter</p>
+          <img src="souvik image 1.jpg" alt="Teachers Day" style="width:100%;margin-top:12px;border-radius:12px;">
+        </article>
+        <article class="card small-card">
+          <h3 class="small-title">Happy Teachers day</h3>
+          <p class="muted">Happy Teacher's Day! Your patience, kindness, and ability to ignite curiosity in us have left an indelible mark on our hearts.</p>
+          <img src="souvik image 2.jpg" alt="We Love Teaching" style="width:100%;margin-top:12px;border-radius:12px;">
+        </article>
+        <article class="card wide-card">
+          <h3 class="small-title">thanks for everything</h3>
+          <p class="muted">With heartfelt appreciation, I thank you for your dedication to fostering a love for learning. Happy Teacher's Day!
+
+</p>
+          <img src="souvik image 4.jpg" alt="Inspiration" style="width:100%;margin-top:12px;border-radius:12px;">
+        </article>
+      </div>
+    </section>
+
+    <footer>THANK YOU FOR READING,<BR></BR> U CAN NOW CLICK IN IMPORTANT MESSAGE</footer>
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal" id="infoModal">
+    <div class="modal-content">
+      <h2>please read this carefully</h2>
+      <p>ayy bar bryiani khuan ager bar biscuit khe pet bhori ni😥 &#128549;</p>
+      <button class="close-btn" id="closeModal">Close</button>
+    </div>
+  </div>
+
+  <!-- AUDIO PLAYER -->
+  <audio id="bgMusic" loop>
+    <source src="Akaza Theme.mp3" type="audio/mpeg">
+  </audio>
+  <button id="musicBtn">🎵</button>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.card').forEach(card => observer.observe(card));
+
+    // Modal with smooth scroll
+    const modal = document.getElementById('infoModal');
+    const openBtn = document.getElementById('moreInfo');
+    const closeBtn = document.getElementById('closeModal');
+    openBtn.addEventListener('click', () => {
+      modal.classList.add('active');
+      modal.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
+    modal.addEventListener('click', (e) => { if(e.target === modal) modal.classList.remove('active'); });
+
+    // Confetti
+    const canvas = document.getElementById("confettiCanvas");
+    const ctx = canvas.getContext("2d");
+    let confetti = [];
+    let W, H;
+    function resizeCanvas(){ W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function Confetto(){
+      this.x = Math.random()*W;
+      this.y = Math.random()*H - H;
+      this.size = Math.random()*8+5;
+      this.speed = Math.random()*3+2;
+      this.color = `hsl(${Math.random()*360},100%,50%)`;
+      this.tilt = Math.random()*10-10;
+      this.tiltAngle = Math.random()*Math.PI;
+    }
+    Confetto.prototype.draw = function(){
+      ctx.beginPath();
+      ctx.fillStyle = this.color;
+      ctx.ellipse(this.x, this.y, this.size/2, this.size, 0, 0, Math.PI*2);
+      ctx.fill();
+    };
+    function animate(){
+      ctx.clearRect(0,0,W,H);
+      if(confetti.length < 150){ confetti.push(new Confetto()); }
+      for(let i=0;i<confetti.length;i++){
+        let c = confetti[i];
+        c.y += c.speed;
+        c.tiltAngle += 0.05;
+        c.x += Math.sin(c.tiltAngle);
+        if(c.y > H){ confetti[i] = new Confetto(); confetti[i].y = 0; }
+        c.draw();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Music autoplay with button
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let isPlaying = false;
+
+    function playMusic() {
+      music.play();
+      isPlaying = true;
+      musicBtn.textContent = "⏸";
+    }
+    function pauseMusic() {
+      music.pause();
+      isPlaying = false;
+      musicBtn.textContent = "🎵";
+    }
+
+    musicBtn.addEventListener("click", () => {
+      if (isPlaying) { pauseMusic(); }
+      else { playMusic(); }
+    });
+
+    // Auto play after first user interaction
+    document.addEventListener("click", () => {
+      if (!isPlaying) playMusic();
+    }, { once: true });
+  </script>
+</body>
+</html>
